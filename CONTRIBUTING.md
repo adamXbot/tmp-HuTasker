@@ -5,11 +5,31 @@ Contributions are what make the open source community such an amazing place to l
 
 ## Developing
 
-The development branch is `main`. This is the branch that all pull
-requests should be made against. The changes on the `main`
-branch are tagged into a release monthly.
+The default branch is `main`, and pull requests should be made against it. There is no release
+schedule — the only tagged release is the `v0.1.5` pre-release from August 2022.
 
-To develop locally, follow the [Developing guide](https://github.com/AdamXweb/HuTasker/wiki/Developing)
+There is also a [Developing guide](https://github.com/AdamXweb/HuTasker/wiki/Developing) in the wiki,
+written in 2022.
+
+### Running it locally
+
+```sh
+npm install   # postinstall downloads the pinned Hugo 0.101.0 extended binary into bin/
+npm start     # hugo server on http://localhost:1313
+npm run build # hugo --gc --minify into public/
+```
+
+Every templated page calls Airtable during the build, so a base ID and token are required or the
+build fails. Set them under `[api]` in `config/_default/params.toml` as `baseid` and `key`, or as the
+environment variables `HUGOxPARAMSxAPIxBASEID` and `HUGOxPARAMSxAPIxKEY`. `key` is sent as the
+`Authorization` header unchanged, so include the `Bearer ` prefix.
+
+For the offline data route, copy `env-sample.py` to `env.py` (git-ignored), fill in the Airtable
+credentials and table names, install `requirements.txt`, then run `npm run csv` to write
+`data/<table>.csv` and `data/<table>.json`.
+
+Known rough edge: `npm test` runs `npm run lint`, and `lint:scripts` points ESLint at a `functions`
+directory that is not in the repository, so the command exits with an error before linting anything.
 
 ## Commit Guidelines
 
