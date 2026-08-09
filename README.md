@@ -43,7 +43,8 @@ Longer write-up of why it exists, what the approach suits, and where it breaks d
   front matter (for example `content/tasks/_index.md`), so filtering happens server-side.
 - Offers a second, offline route: `csv-json.py` downloads each table listed in `env.py` through the
   Airtable API, writes `data/<table>.csv` and `data/<table>.json`, and Hugo reads the JSON from
-  `data/`. Run with `npm run csv`; needs the packages in `requirements.txt`.
+  `data/`. Run with `npm run csv`; needs the packages in `requirements.txt`. `env.py` is git-ignored
+  and so is not in a fresh clone — copy `env-sample.py` to `env.py` and fill it in first.
 - Ships the site chrome as Hugo layouts plus Bootstrap 5 SCSS in `assets/scss/`, with a dark mode
   toggle, lazysizes and instant.page in `assets/js/`.
 - Deploys on Netlify (`netlify.toml`), with `.github/workflows/schedule-netlify-build.yml` hitting a
